@@ -360,6 +360,10 @@ static int draw_3dbutton(OBJECT *o, const GRECT *r, WORD f, LONG spec, WORD vh)
     return 1;
 }
 
+/* objc_change is drawing this object, which had another state */
+static OBJECT *chg_tree;
+static WORD chg_obj, chg_old;
+
 static void draw_one(OBJECT *tree, WORD idx, WORD x, WORD y, WORD vh, const GRECT *clip, WORD d3)
 {
     OBJECT *o = &tree[idx];
@@ -461,6 +465,7 @@ static void draw_one(OBJECT *tree, WORD idx, WORD x, WORD y, WORD vh, const GREC
         PARMBLK pb;
         pb.pb_tree = tree; pb.pb_obj = idx;
         pb.pb_prevstate = pb.pb_currstate = state;
+        if (chg_tree == tree && chg_obj == idx) pb.pb_prevstate = chg_old;
         pb.pb_x = x; pb.pb_y = y; pb.pb_w = o->ob_width; pb.pb_h = o->ob_height;
         if (clip) { pb.pb_xc = clip->g_x; pb.pb_yc = clip->g_y; pb.pb_wc = clip->g_w; pb.pb_hc = clip->g_h; }
         else { pb.pb_xc = x; pb.pb_yc = y; pb.pb_wc = o->ob_width; pb.pb_hc = o->ob_height; }
@@ -623,7 +628,9 @@ void ob_change(OBJECT *tree, WORD obj, const GRECT *clip, WORD newstate, int red
         if (dw) mtx_unlock(&G.ws[dw->ws].scr);
         return;
     }
+    chg_old = old; chg_obj = obj; chg_tree = tree;
     ob_draw(tree, obj, 0, clip, vh);
+    chg_tree = NULL;
 }
 
 /* ------------------------------------------------------------- editing */
