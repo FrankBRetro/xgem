@@ -559,7 +559,7 @@ WORD form_dispatch(WORD op, WORD *in, WORD *out, void **ain, void **aout)
     case 55: {                                            /* form_keybd */
         WORD next, kout, c;
         if (!tree) return 0;
-        c = form_keybd_core(vh, tree, in[0], in[2], &next, &kout);
+        c = form_keybd_core(vh, tree, in[0], in[1], &next, &kout);
         out[1] = next; out[2] = kout;
         return c;
     }
