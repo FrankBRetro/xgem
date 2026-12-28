@@ -1267,24 +1267,28 @@ void icon_slot_rect(WORD ws, GRECT *r)
 
 void win_iconify(WIN *w, const GRECT *r, int by_aes)
 {
-    GRECT slot;
+    GRECT slot, was;
     if (!w->used || w->iconified || w->is_dlg) return;
     if (!r || r->g_w <= 0 || r->g_h <= 0 || r->g_x < 0) { icon_slot_rect(w->ws, &slot); r = &slot; }
     w->icon_save = w->cur;
     w->saved_kind = w->kind;
     w->kind = NAME | MOVER | (by_aes ? 0 : SMALLER);
     w->iconified = by_aes ? 2 : 1;
+    was = w->prev;
     win_move_to(w, r);
+    w->prev = was;
 }
 
 void win_uniconify(WIN *w, const GRECT *r)
 {
-    GRECT to;
+    GRECT to, was;
     if (!w->used || !w->iconified) return;
     to = (r && r->g_w > 0 && r->g_h > 0) ? *r : w->icon_save;
     w->kind = w->saved_kind;
     w->iconified = 0;
+    was = w->prev;
     win_move_to(w, &to);
+    w->prev = was;
 }
 
 /* AES-drawn content of an AES-iconified window: an icon and the program name */
