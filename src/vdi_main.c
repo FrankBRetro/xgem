@@ -259,8 +259,9 @@ static void do_cpyfm(VWK *v, WORD *contrl, WORD *intin, WORD *ptsin, int expand)
     if (w <= 0 || h <= 0) return;
 
     if (expand)
+        /* reverse transparent draws the clear dots, in the second colour */
         rast_expand(&sb, &db, sx1, sy1, dx1, dy1, w, h, intin[0],
-                    pen_to_pixel(v->s, intin[1]), pen_to_pixel(v->s, intin[2]));
+                    pen_to_pixel(v->s, intin[0] == MD_ERASE ? intin[2] : intin[1]), pen_to_pixel(v->s, intin[2]));
     else
         rast_copy(&sb, &db, sx1, sy1, dx1, dy1, w, h, intin[0] & 15);
 }
