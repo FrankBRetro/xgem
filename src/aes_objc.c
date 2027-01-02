@@ -505,9 +505,9 @@ decorations:
         xv_fill(vh, &r, 0, 2, 4, MD_TRANS);
     if (state & OS_OUTLINED) {
         GRECT o2 = r;
-        o2.g_x -= 1; o2.g_y -= 1; o2.g_w += 2; o2.g_h += 2;
-        xv_frame(vh, &o2, 0, 2);
         o2.g_x -= 2; o2.g_y -= 2; o2.g_w += 4; o2.g_h += 4;
+        xv_frame(vh, &o2, 0, 2);
+        o2.g_x -= 1; o2.g_y -= 1; o2.g_w += 2; o2.g_h += 2;
         xv_frame(vh, &o2, 1, 1);
     }
     if (state & OS_SHADOWED) {
